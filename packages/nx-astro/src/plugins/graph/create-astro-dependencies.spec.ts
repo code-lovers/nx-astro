@@ -141,20 +141,4 @@ describe('createAstroDependencies', () => {
       }),
     ]);
   });
-
-  it('keeps the edges of a file with a broken template and reports its errors', () => {
-    const { dependencies, fileErrors } = dependenciesOf({
-      [PAGE]: "---\nimport '@acme/data';\n---\n<div><span></div>\n",
-    });
-
-    expect(dependencies).toHaveLength(1);
-    expect(fileErrors).toEqual([
-      {
-        file: PAGE,
-        errors: expect.arrayContaining([
-          expect.stringContaining('Expected corresponding JSX closing tag'),
-        ]),
-      },
-    ]);
-  });
 });

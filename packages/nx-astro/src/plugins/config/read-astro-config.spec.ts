@@ -12,7 +12,7 @@ describe('readAstroConfig', () => {
     const result = readAstroConfig(withDefineConfig('{ integrations: [] }'));
 
     expect(result).toEqual({
-      facts: ASTRO_CONFIG_DEFAULTS,
+      facts: { root: '.', outDir: './dist' },
       nonLiteralKeys: [],
     });
   });
@@ -89,12 +89,6 @@ describe('readAstroConfig', () => {
     const result = readAstroConfig(withDefineConfig('{}'));
 
     expect(result).not.toHaveProperty('parseError');
-  });
-});
-
-describe('ASTRO_CONFIG_DEFAULTS', () => {
-  it('matches the defaults of astro 7 in dist/core/config/schemas/defaults.js', () => {
-    expect(ASTRO_CONFIG_DEFAULTS).toEqual({ root: '.', outDir: './dist' });
   });
 });
 
