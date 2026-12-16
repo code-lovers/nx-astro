@@ -15,17 +15,6 @@ const hasParseFunction = (value: unknown): value is { parse: AstroParser } =>
   'parse' in value &&
   typeof value.parse === 'function';
 
-const resolveAstroPackageJson = (fromDirectory: string) => {
-  try {
-    return {
-      ok: true,
-      path: require.resolve('astro/package.json', { paths: [fromDirectory] }),
-    } as const;
-  } catch (error) {
-    return { ok: false, reason: String(error) } as const;
-  }
-};
-
 const requireCompiler = (astroPackageJson: string): AstroParserLoad => {
   try {
     const compiler: unknown = createRequire(astroPackageJson)(COMPILER_PACKAGE);
@@ -42,8 +31,11 @@ const requireCompiler = (astroPackageJson: string): AstroParserLoad => {
 
 // The compiler comes from the installed astro, so the plugin parses the syntax of that Astro version.
 export const loadAstroParser = (fromDirectory: string): AstroParserLoad => {
-  const astroPackageJson = resolveAstroPackageJson(fromDirectory);
-  return astroPackageJson.ok
-    ? requireCompiler(astroPackageJson.path)
-    : { status: 'astro-not-found', reason: astroPackageJson.reason };
+  try {
+    return requireCompiler(
+      require.resolve('astro/package.json', { paths: [fromDirectory] }),
+    );
+  } catch (error) {
+    return { status: 'astro-not-found', reason: String(error) };
+  }
 };

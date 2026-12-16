@@ -11,13 +11,13 @@ export const ASTRO_CONFIG_FILE_NAMES = [
 
 const ASTRO_CONFIG_KEYS = ['root', 'outDir'] as const;
 
-export type AstroConfigKey = (typeof ASTRO_CONFIG_KEYS)[number];
+type AstroConfigKey = (typeof ASTRO_CONFIG_KEYS)[number];
 
 export type AstroConfigFacts = Readonly<Record<AstroConfigKey, string>>;
 
-export type AstroConfigOverrides = Partial<
-  Record<AstroConfigKey, string | undefined>
->;
+export type AstroConfigOverrides = {
+  readonly [K in AstroConfigKey]?: string;
+};
 
 export interface AstroConfigReadResult {
   readonly facts: AstroConfigFacts;
