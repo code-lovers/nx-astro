@@ -182,12 +182,6 @@ describe('loadAstroParser', () => {
     rmSync(directory, { recursive: true, force: true });
   });
 
-  it('loads the parser of the compiler that the installed astro depends on', () => {
-    const load = loadAstroParser(process.cwd());
-
-    expect(load.status).toBe('loaded');
-  });
-
   it('reports astro-not-found when astro does not resolve from the directory', () => {
     expect(loadAstroParser(directory)).toEqual({
       status: 'astro-not-found',

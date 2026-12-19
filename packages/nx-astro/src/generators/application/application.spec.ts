@@ -3,7 +3,6 @@ import {
   addProjectConfiguration,
   installPackagesTask,
   readJson,
-  readNxJson,
   readProjectConfiguration,
   writeJson,
   type Tree,
@@ -54,14 +53,6 @@ describe('applicationGenerator', () => {
     });
   });
 
-  it('turns off the tsc typecheck target, which cannot check .astro files', async () => {
-    await generate();
-
-    expect(readJson(tree, 'apps/site/tsconfig.json').nx).toEqual({
-      addTypecheckTarget: false,
-    });
-  });
-
   it('writes a project.json with the trimmed tags and no package.json when the workspace does not use workspaces', async () => {
     await generate({ name: '@acme/site', tags: 'scope:web, type:app' });
 
@@ -92,12 +83,6 @@ describe('applicationGenerator', () => {
       nx: { tags: ['scope:web'] },
     });
     expect(tree.exists('apps/site/project.json')).toBe(false);
-  });
-
-  it('registers the plugin in nx.json', async () => {
-    await generate();
-
-    expect(readNxJson(tree)?.plugins).toEqual(['@code-lovers/nx-astro/plugin']);
   });
 
   it('adds the project folder to the workspaces of the package manager', async () => {

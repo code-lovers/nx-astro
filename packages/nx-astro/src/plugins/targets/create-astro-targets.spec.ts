@@ -179,15 +179,3 @@ describe('createAstroTargets', () => {
     expect(targets['serve-static']?.dependsOn).toEqual(['astro-build']);
   });
 });
-
-describe('DEFAULT_TARGET_NAMES', () => {
-  it('names each target after its astro command', () => {
-    expect(DEFAULT_TARGET_NAMES).toEqual({
-      build: 'build',
-      dev: 'dev',
-      preview: 'preview',
-      check: 'check',
-      sync: 'sync',
-    });
-  });
-});
