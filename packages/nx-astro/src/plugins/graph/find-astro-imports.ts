@@ -1,6 +1,6 @@
 import type { AstroParser } from './load-astro-parser';
 
-export interface AstroImport {
+interface AstroImport {
   readonly specifier: string;
   readonly kind: 'static' | 'dynamic';
 }

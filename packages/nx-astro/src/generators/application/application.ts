@@ -85,19 +85,6 @@ const writeProjectConfiguration = (tree: Tree, options: NormalizedOptions) =>
     tags: [...options.tags],
   });
 
-const writeProject = (
-  tree: Tree,
-  options: NormalizedOptions,
-  usesWorkspaces: boolean,
-) => {
-  generateFiles(tree, join(__dirname, 'files'), options.projectRoot, {
-    name: options.name,
-    tmpl: '',
-  });
-  if (usesWorkspaces) writeWorkspacePackage(tree, options);
-  else writeProjectConfiguration(tree, options);
-};
-
 export const applicationGenerator = async (
   tree: Tree,
   schema: ApplicationGeneratorSchema,
@@ -105,7 +92,12 @@ export const applicationGenerator = async (
   const options = normalizeOptions(tree, schema);
 
   await initGenerator(tree, { skipFormat: true });
-  writeProject(tree, options, isUsingWorkspaces(tree));
+  generateFiles(tree, join(__dirname, 'files'), options.projectRoot, {
+    name: options.name,
+    tmpl: '',
+  });
+  if (isUsingWorkspaces(tree)) writeWorkspacePackage(tree, options);
+  else writeProjectConfiguration(tree, options);
   if (!schema.skipFormat) await formatFiles(tree);
 
   return () => {

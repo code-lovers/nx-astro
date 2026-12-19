@@ -11,7 +11,7 @@ import { mapValues } from 'radashi';
 import {
   ASTRO_CONFIG_FILE_NAMES,
   readAstroConfig,
-  type AstroConfigKey,
+  type AstroConfigOverrides,
   type AstroConfigReadResult,
 } from './config/read-astro-config';
 import {
@@ -24,11 +24,7 @@ type TargetNameOptions = {
   readonly [K in keyof AstroTargetNames as `${K}TargetName`]?: string;
 };
 
-type ConfigOverrideOptions = {
-  readonly [K in AstroConfigKey]?: string;
-};
-
-export type AstroPluginOptions = TargetNameOptions & ConfigOverrideOptions;
+export type AstroPluginOptions = TargetNameOptions & AstroConfigOverrides;
 
 export const ASTRO_CONFIG_GLOB = `**/{${ASTRO_CONFIG_FILE_NAMES.join(',')}}`;
 

@@ -1,6 +1,6 @@
 import { DependencyType, type RawProjectGraphDependency } from '@nx/devkit';
 import { unique } from 'radashi';
-import { findAstroImports, type AstroImport } from './find-astro-imports';
+import { findAstroImports } from './find-astro-imports';
 import type { ImportResolver } from './create-import-resolver';
 import type { AstroParser } from './load-astro-parser';
 
@@ -26,12 +26,6 @@ interface AstroFileReport {
   readonly errors: AstroFileErrors | undefined;
 }
 
-const DEPENDENCY_TYPES: Readonly<Record<AstroImport['kind'], DependencyType>> =
-  {
-    static: DependencyType.static,
-    dynamic: DependencyType.dynamic,
-  };
-
 const toKey = ({ source, target, type }: RawProjectGraphDependency) =>
   `${source}\0${target}\0${type}`;
 
@@ -47,7 +41,7 @@ export const createAstroDependencies = ({
       const target = resolve(file, specifier);
       return target === undefined || target === source
         ? []
-        : [{ source, target, sourceFile: file, type: DEPENDENCY_TYPES[kind] }];
+        : [{ source, target, sourceFile: file, type: DependencyType[kind] }];
     });
     return {
       dependencies: unique(dependencies, toKey),
