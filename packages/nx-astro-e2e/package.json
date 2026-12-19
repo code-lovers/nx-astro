@@ -10,9 +10,6 @@
     ],
     "targets": {
       "e2e": {
-        "dependsOn": [
-          "^build"
-        ],
         "options": {
           "maxWorkers": 1,
           "isolate": false

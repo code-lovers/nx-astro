@@ -12,13 +12,7 @@
       "project": ["src/**/*.ts"]
     }
   },
-  "ignoreDependencies": [
-    "@astrojs/check",
-    "@eslint/js",
-    "@nx/plugin",
-    "astro",
-    "typescript-eslint"
-  ],
+  "ignoreDependencies": ["@astrojs/check", "astro"],
   "ignoreUnresolved": ["^\\*$"],
   "ignoreIssues": {
     "packages/nx-astro/src/generators/*/*.ts": ["duplicates"]

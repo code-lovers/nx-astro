@@ -141,23 +141,6 @@ Each Astro major gets a migration that updates the `astro` version and prints a 
 
 4. Integrations through `astro add --yes` (2026-11-09). Astro 7.4.7 lists `--yes` in `astro add --help`. Astro maintains the packages and the config change of each integration.
 
-## Open decisions
-
-None.
-
-## Tasks
-
-| ID  | Task                                                                     | Depends on |
-| --- | ------------------------------------------------------------------------ | ---------- |
-| T1  | Create the plugin workspace with `@nx/plugin`, vitest and the e2e setup  | —          |
-| T2  | `config/`: static parse of `astro.config.*`, with defaults and overrides | T1         |
-| T3  | `targets/` and `createNodes`                                             | T2         |
-| T4  | `graph/`: import specifiers from `.astro` files                          | T1         |
-| T5  | `graph/`: map specifiers to projects, and `createDependencies`           | T4         |
-| T6  | `init` and `application` generators                                      | T3         |
-| T7  | e2e tests: cache and graph edge                                          | T5, T6     |
-| T8  | Try it on one of my Astro projects, then write the README                | T7         |
-
 ## Sources
 
 - Nx plugin pattern: `packages/vite/src/plugins/plugin.ts` in nrwl/nx at `02fbf0f57c`.
